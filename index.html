@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Market Sentiment Tracker — Hedge Funds</title>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+ 
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Market Sentiment Tracker</div>
+    <div class="sub">Simple demo for Hedge-Fund style monitoring</div>
+  </header>
+
+  <main class="container">
+    <section class="left-panel">
+      <h2>New Analysis</h2>
+
+      <label for="symbol">Ticker / Topic</label>
+      <input id="symbol" placeholder="e.g. AAPL or 'bitcoin'" />
+
+      <label for="headline">Paste news headline / short snippet</label>
+      <textarea id="headline" rows="4" placeholder="Paste a news headline or short paragraph here"></textarea>
+
+      <div class="row">
+        <button id="analyzeBtn" class="btn primary">Analyze</button>
+        <button id="addSampleBtn" class="btn">Add sample headlines</button>
+      </div>
+
+      <hr/>
+
+      <h3>Saved Searches</h3>
+      <div id="historyList" class="history"></div>
+
+      <div class="row small-gap">
+        <button id="exportBtn" class="btn">Export JSON</button>
+        <button id="clearHistoryBtn" class="btn ghost">Clear</button>
+      </div>
+
+      <p class="note">Report DOCX (local): <code>/mnt/data/Market_Sentiment_Tracker_Report.docx</code></p>
+      <p class="note">Original sample (upload): <code>/mnt/data/CineSearch_Project_Report.docx</code></p>
+    </section>
+
+    <section class="right-panel">
+      <div class="summary">
+        <h3 id="titleSummary">No analysis yet</h3>
+        <div class="meta">Ticker: <span id="metaSymbol">—</span> • Score: <strong id="metaScore">—</strong></div>
+        <div class="category" id="metaCategory">—</div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="sentChart"></canvas>
+      </div>
+
+      <h4>Latest Headlines</h4>
+      <div id="results" class="results"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Built with HTML / CSS / JS — localStorage demo. Ready for GitHub Pages.
+  </footer>
+
+ 
+  <script src="app.js"></script>
+</body>
+</html>
